@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CareerMind AI design system
+   --------------------------------------------------------------------------
+   Color roles (use these consistently across the app):
+     brand-*   Primary actions, links, focus, selected state   (blue)
+     gray-*    Text, borders, surfaces                          (Tailwind gray)
+               text: gray-900 / gray-600 / gray-500   card borders: gray-200
+               form-control borders: gray-500 (needs 3:1 contrast, WCAG 1.4.11)
+               page: gray-50    surface: white
+     green-*   Success / positive only
+     red-*     Errors / destructive only
+     amber-*   Warnings only
+
+   Radius:  controls & buttons = rounded-lg (8px), cards & modals = rounded-xl (12px)
+   Shadow:  cards = shadow-xs, popovers = shadow-lg, modals = shadow-xl
+   ========================================================================== */
+
+@theme static {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-gray-50 font-sans text-gray-900 antialiased;
+  }
+
+  /* Visible keyboard focus everywhere; components refine it where needed. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex h-10 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-9 px-3;
+  }
+  .btn-lg {
+    @apply h-11 px-5 text-base;
+  }
+  .btn-icon {
+    @apply w-10 px-0;
+  }
+  .btn-icon.btn-sm {
+    @apply w-9;
+  }
+  .btn-icon.btn-lg {
+    @apply w-11;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-xs hover:bg-brand-700 disabled:hover:bg-brand-600;
+  }
+  .btn-secondary {
+    @apply border-gray-300 bg-white text-gray-700 shadow-xs hover:bg-gray-50 disabled:hover:bg-white;
+  }
+  .btn-destructive {
+    @apply bg-red-600 text-white shadow-xs hover:bg-red-700 disabled:hover:bg-red-600;
+  }
+  .btn-ghost {
+    @apply text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:hover:bg-transparent;
+  }
+
+  /* Subtle hover/press feedback for prominent buttons (landing page) */
+  .btn-lift {
+    @apply transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:shadow-md active:translate-y-0 active:shadow-xs disabled:hover:translate-y-0;
+  }
+
+  /* Comfortable touch targets on touch devices */
+  @media (pointer: coarse) {
+    .btn {
+      min-height: 2.75rem;
+    }
+    .btn-icon {
+      min-width: 2.75rem;
+    }
+  }
+
+  /* ---------- Form controls ---------- */
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-gray-700;
+  }
+  .field-hint {
+    @apply mt-1.5 text-xs text-gray-500;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs text-red-600;
+  }
+  .input {
+    @apply block h-10 w-full rounded-lg border border-gray-500 bg-white px-3 text-sm text-gray-900 shadow-xs transition-colors placeholder:text-gray-500 hover:border-gray-600 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/20;
+  }
+  textarea.input {
+    @apply h-auto py-2.5 leading-relaxed;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white shadow-xs;
+  }
+
+  /* Gentle lift for informational cards (hover-capable devices only) */
+  .card-hover {
+    @apply transition-[translate,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md;
+  }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-neutral {
+    @apply border-gray-200 bg-gray-50 text-gray-700;
+  }
+  .badge-brand {
+    @apply border-brand-200 bg-brand-50 text-brand-700;
+  }
+  .badge-success {
+    @apply border-green-200 bg-green-50 text-green-700;
+  }
+  .badge-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-700;
+  }
+  .badge-danger {
+    @apply border-red-200 bg-red-50 text-red-700;
+  }
+
+  /* ---------- Alerts (inline feedback) ---------- */
+  .alert {
+    @apply flex items-start gap-3 rounded-lg border p-4 text-sm;
+  }
+  .alert-info {
+    @apply border-brand-200 bg-brand-50 text-brand-700;
+  }
+  .alert-success {
+    @apply border-green-200 bg-green-50 text-green-800;
+  }
+  .alert-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-800;
+  }
+  .alert-danger {
+    @apply border-red-200 bg-red-50 text-red-800;
+  }
+
+  /* ---------- Loading placeholder ---------- */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-gray-200;
+  }
+}
+
+/* Subtle entrance used sparingly (question changes, feedback, results). */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Scroll / entrance reveal (see components/Reveal.jsx).
+   Keyframe animation with `backwards` fill so it never fights hover transitions
+   after it finishes. Only opacity + transform are animated. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .reveal:not(.is-visible) {
+    opacity: 0;
+  }
+  .reveal.is-visible {
+    animation: reveal-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+/* Skill bars in the landing-page preview grow from the left when revealed. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-visible .bar-fill {
+    transform-origin: left;
+    animation: bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-hover,
+  .btn-lift {
+    transition: none;
+    translate: none !important;
+  }
+}
+
+/* Anchor targets sit below the sticky header. */
+h2[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Score rings + bars (Resume Analyzer). Rings draw from empty; bars grow from the left.
+   `-reveal` variants wait for the surrounding .reveal to become visible (landing page);
+   `-mount` variants run as soon as they render (analyzer results). */
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-circ);
+  }
+}
+@keyframes score-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring-mount {
+    animation: ring-draw 1s cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) backwards;
+  }
+  .reveal.is-visible .ring-reveal {
+    animation: ring-draw 1s cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) backwards;
+  }
+  .bar-mount {
+    transform-origin: left;
+    animation: bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) backwards;
+  }
+  .reveal.is-visible .bar-fill.bar-seq {
+    animation-delay: var(--anim-delay, 0.35s);
+  }
+  .stagger-in {
+    animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) backwards;
+  }
+  .reveal.is-visible .score-pop {
+    animation: score-pop 0.5s ease-out var(--anim-delay, 0ms) backwards;
+  }
+  @keyframes scan-line {
+    0%, 100% { transform: translateY(0); opacity: 0.2; }
+    50% { transform: translateY(72px); opacity: 1; }
+  }
+  .scan-line {
+    animation: scan-line 1.8s ease-in-out infinite;
+  }
+}
+
+
+/* Interview voice waves */
+.voice-wave {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    border-radius: 9999px;
+    border: 2px solid var(--wave-color, #3b82f6);
+    opacity: 0;
+    pointer-events: none;
+}
+.voice-waves-active .voice-wave {
+    animation: voice-wave 2.4s ease-out infinite;
+}
+.voice-waves-active .voice-wave:nth-child(2) { animation-delay: 0.6s; }
+.voice-waves-active .voice-wave:nth-child(3) { animation-delay: 1.2s; }
+.voice-waves-active .voice-wave:nth-child(4) { animation-delay: 1.8s; }
+@keyframes voice-wave {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .voice-waves-active .voice-wave { animation: none; opacity: 0.25; transform: scale(1.6); }
+}

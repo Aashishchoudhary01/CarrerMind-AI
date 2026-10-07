@@ -1,0 +1,6 @@
+.env
+node_modules
+
+# Uploaded resumes are temporary and deleted after parsing; don't commit them.
+public/*
+!public/.gitkeep
