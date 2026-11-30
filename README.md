@@ -29,19 +29,6 @@ cd server
 npm install
 ```
 
-Create `server/.env`:
-
-```env
-PORT=8000
-MONGO_DB_URL=
-JWT_SECRET=
-CLIENT_URL=http://localhost:5173
-GEMINI_API_KEY=
-GEMINI_MODEL=
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
-```
-
 ```bash
 npm run dev
 ```
